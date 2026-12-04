@@ -1,0 +1,857 @@
+SOFTTAQWA-NEWSKIT PRODUCT REQUIREMENTS DOCUMENT (PRD) Version: 1.0 Date:
+04 December 2026 Product Owner: SoftTaqwa Repository:
+https://github.com/softtaqwa/SoftTaqwa-NewsKit
+
+====================================================================== 1.
+PRODUCT OVERVIEW
+======================================================================
+
+1.1 Product Name SoftTaqwa-NewsKit
+
+1.2 Product Summary SoftTaqwa-NewsKit is an AI-powered newsroom
+productivity and news-design platform for journalists, reporters,
+editors, designers, online news portals, newspapers, and media
+organizations.
+
+The platform helps users turn raw news information and photographs into
+professional, publication-ready news content and social-media graphics.
+Users can write or import news details, generate suggested headlines,
+summaries, key points and captions with AI, choose from a growing
+library of news-card templates, customize every design element, and
+export high-quality graphics.
+
+The product is intended to become an all-in-one digital newsroom
+toolkit, starting with the needs of Bangladeshi journalists and
+expanding to other markets over time.
+
+1.3 Product Vision Make everyday news production faster, easier, more
+consistent, and more accessible by bringing news-content preparation,
+photo-card design, newspaper branding, and publishing assets into one
+workspace.
+
+1.4 Tagline From News to Design — All in One Place.
+
+1.5 Repository https://github.com/softtaqwa/SoftTaqwa-NewsKit
+
+1.6 Product Type Responsive SaaS web application.
+
+1.7 Initial Market Bangladesh first, with support for international
+users in future releases.
+
+======================================================================
+2. PROBLEM STATEMENT
+======================================================================
+
+Journalists and news publishers often use several separate tools to: -
+Prepare headlines and short news summaries. - Write social-media
+captions. - Resize and crop news photographs. - Add newspaper logos and
+branding. - Design news photo cards. - Prepare graphics in multiple
+social-media dimensions. - Store and reuse previous designs.
+
+This fragmented workflow takes time and may require graphic-design
+skills. Small newsrooms and independent journalists may not have a
+dedicated designer available for every story.
+
+SoftTaqwa-NewsKit will combine these tasks in one simple workspace so
+that a journalist can prepare a news story and create a professional
+photo card without switching between multiple applications.
+
+======================================================================
+3. GOALS AND SUCCESS CRITERIA
+======================================================================
+
+3.1 Primary Goals - Make professional news photo-card creation
+accessible to non-designers. - Reduce the time required to prepare news
+content and graphics. - Provide reusable templates for different news
+categories. - Support Bangla-first content creation and accurate Bengali
+typography. - Allow users to save newspaper logos and brand settings. -
+Provide AI-assisted content suggestions based only on supplied facts. -
+Support repeatable workflows for individual journalists and media teams.
+
+3.2 Success Metrics The product team should measure: - Time taken to
+create and export a photo card. - Number of completed and exported
+projects per active user. - Percentage of users who complete their first
+photo card. - Template usage and repeat usage. - AI generation success
+and user-edit rate. - Export failure rate. - Weekly and monthly active
+users. - Subscription conversion and renewal rates. - User satisfaction
+and support requests.
+
+Initial numeric targets should be defined after beta testing and
+baseline usage data are available.
+
+======================================================================
+4. TARGET USERS AND PERSONAS
+======================================================================
+
+4.1 Independent Journalist Needs to prepare news cards quickly, often
+using a mobile phone or laptop. Needs simple editing, saved branding,
+and quick export.
+
+4.2 Newspaper Reporter Works for one or more newspapers and needs to use
+the correct logo, publication name, and visual identity for each
+assignment.
+
+4.3 Online News Portal Editor Prepares headlines, summaries, captions,
+and social-media graphics. Needs consistent designs and the ability to
+review content.
+
+4.4 Graphic Designer Creates and customizes templates, manages layers,
+and prepares reusable design systems for a newsroom.
+
+4.5 Newspaper or Media House Administrator Manages the organization’s
+brand kits, users, roles, templates, usage, and subscription.
+
+4.6 Platform Administrator Manages the overall platform, user accounts,
+templates, plans, settings, AI configuration, and system analytics.
+
+======================================================================
+5. PRODUCT SCOPE
+======================================================================
+
+5.1 MVP Scope The first usable release should include: - Registration,
+login, logout, and password recovery. - User dashboard. - News photo
+upload and media management. - Newspaper logo upload and basic Brand
+Kit. - News photo-card template gallery. - Canvas-based photo-card
+editor. - Editable headline, caption, logo, and image placement. - Basic
+image crop, zoom, rotate, and resize. - PNG and JPG export. - Save,
+reopen, and edit projects. - Initial template categories. - Responsive
+desktop and mobile-friendly interface. - Basic administration for users
+and templates.
+
+5.2 Phase Two Scope - AI headline, summary, key-point, and caption
+generation. - News text extraction and structured content workflow. -
+URL-based article import where permitted. - Multiple Brand Kits. -
+Additional templates and categories. - Social media format presets. - AI
+usage tracking and limits. - Subscription and payment integration.
+
+5.3 Phase Three Scope - Organization workspaces. - Team invitations and
+role permissions. - Editorial review and approval workflow. - Shared
+projects and brand assets. - Advanced template builder. - More export
+formats and resolutions. - Detailed analytics and usage reports.
+
+5.4 Future Scope - Mobile applications. - Public API and integrations. -
+Scheduled publishing integrations, subject to platform permissions. -
+Advanced image enhancement. - Multi-language interface and content
+support. - Enterprise and media-house deployments.
+
+======================================================================
+6. CORE MODULES AND FUNCTIONAL REQUIREMENTS
+======================================================================
+
+6.1 Authentication and Account Management
+
+Requirements: - Users can register using name, email, and password. -
+Users can log in and log out securely. - Users can reset forgotten
+passwords. - Users can update their profile information. - Email
+verification should be supported. - Authentication sessions must be
+protected. - Users must only access their own private projects and media
+unless explicitly shared through an organization workspace.
+
+Acceptance Criteria: - A registered user can log in and access the
+dashboard. - Invalid credentials are rejected with a clear message. -
+Password reset follows a secure verification process. - Unauthorized
+users cannot access protected pages or API resources.
+
+6.2 User Dashboard
+
+The dashboard should provide: - Welcome message and account
+information. - Quick actions: Create Photo Card, AI News Writer,
+Templates, Brand Kit. - Recent projects. - Recent exports. - Usage
+summary. - Available plan and remaining limits, where applicable. -
+Notifications and helpful onboarding guidance.
+
+Acceptance Criteria: - A user can start a new project from the
+dashboard. - Recent projects can be reopened. - Empty states guide new
+users to create their first project.
+
+6.3 News Photo and Media Upload
+
+Requirements: - Upload JPG, JPEG, PNG, and WebP images. - Validate file
+type and file size. - Show upload progress and clear errors. - Preview
+uploaded images. - Allow users to select an image from their media
+library. - Allow users to replace or remove an image in a project. -
+Store files securely with access control. - Generate thumbnails or
+optimized previews where appropriate.
+
+Acceptance Criteria: - Valid images upload and appear in the media
+library. - Unsupported or oversized files are rejected. - Users cannot
+access another user’s private media. - Failed uploads can be retried.
+
+6.4 Newspaper Brand Kit
+
+Users can save: - Newspaper or media-house name. - Logo and optional
+alternate logo. - Primary and secondary brand colors. - Preferred
+Bengali and English fonts. - Default logo position. - Optional footer
+text or website. - Optional social-media identity details.
+
+Requirements: - A user can create, edit, select, and delete Brand
+Kits. - Users can maintain multiple Brand Kits, subject to plan
+limits. - A Brand Kit can be applied to a new or existing project. -
+Brand assets must remain editable in the design editor.
+
+Acceptance Criteria: - Selecting a Brand Kit applies its saved settings
+to supported template elements. - Users can switch Brand Kits without
+losing unrelated project content. - Private Brand Kits are not visible
+to other users unless shared.
+
+6.5 Template Library
+
+Template categories may include: - Breaking News. - General News. -
+Local News. - Political News. - Education News. - Sports News. - Crime
+and Public Safety News. - Business and Economy. - Entertainment. -
+Health. - Weather and Disaster Updates. - Obituary and Condolence. -
+Event and Announcement.
+
+Template requirements: - Browse templates by category. - Search and
+filter templates. - Preview a template before using it. - Mark templates
+as favorites. - Show free or premium availability. - Apply a template to
+a project. - Allow administrators to publish, unpublish, update, and
+categorize templates. - Store template dimensions, supported elements,
+and version information.
+
+Template design should use editable elements rather than flattening the
+entire design into one image.
+
+Acceptance Criteria: - A user can browse, preview, and select an
+available template. - Applying a template creates an editable project. -
+Template updates should not unexpectedly overwrite existing user
+projects. - Premium templates must respect subscription permissions.
+
+6.6 Photo Card Editor
+
+The editor is a core product feature.
+
+Canvas requirements: - Support square, portrait, landscape, and custom
+dimensions. - Show a clear canvas and editing workspace. - Support zoom
+in, zoom out, fit-to-screen, and canvas navigation. - Provide a layers
+or objects panel. - Provide undo and redo. - Support autosave and manual
+save. - Allow duplication of a project or design element.
+
+Editable elements: - News photograph. - Newspaper logo. - Headline. -
+Short caption or subheading. - News category label. - Date and
+location. - Footer and publication information. - Background, shapes,
+borders, and decorative elements.
+
+Editing operations: - Select, move, resize, rotate, duplicate, and
+delete elements. - Change text content, font, size, weight, color,
+alignment, and spacing. - Change image crop, position, zoom, and
+rotation. - Change background color, gradient, and supported effects. -
+Change layer order. - Lock and unlock elements. - Align and distribute
+elements where supported.
+
+Acceptance Criteria: - Users can independently edit all supported
+template elements. - Text and image changes appear on the canvas
+immediately. - Undo and redo restore previous editing states. - Autosave
+prevents loss of completed changes. - Exported output matches the
+visible canvas within supported rendering limits.
+
+6.7 AI News Content Generator
+
+Purpose: Convert user-provided news information into structured,
+editable content.
+
+Input options: - Paste full news details. - Enter a short news brief. -
+Add optional source notes. - Provide a permitted article URL for
+extraction. - Optionally specify tone, length, language, and intended
+platform.
+
+AI output fields: - Suggested headline. - Alternative headlines. - Short
+summary. - Key points. - Social-media caption. - Short description. -
+Suggested hashtags. - Optional photo-card headline and subheading.
+
+Critical content rules: - AI must not invent names, dates, places,
+quotations, statistics, or events. - AI output must be grounded in the
+supplied source text. - Missing or unclear facts should be identified
+rather than guessed. - Direct quotations must not be fabricated or
+altered in a misleading way. - The original input must remain available
+for comparison. - Generated content must be editable. - Users must
+review and verify all content before publication. - AI output must not
+be represented as independently fact-checked.
+
+Acceptance Criteria: - A user can submit news details and receive
+structured suggestions. - Each generated field can be edited and copied
+into a photo-card project. - If source information is insufficient, the
+system communicates uncertainty. - AI failures and usage limits are
+handled gracefully.
+
+6.8 News Article Import
+
+Requirements: - Provide an optional field for a news article URL. -
+Validate URL format and permitted domains. - Extract accessible article
+text and metadata where legally and technically permitted. - Show
+extracted content to the user before AI processing. - Allow the user to
+correct or replace extracted text. - If extraction is blocked or
+unavailable, provide a paste-text alternative.
+
+Restrictions: - Respect copyright, website terms, robots policies, and
+access controls. - Do not bypass paywalls, authentication, or technical
+restrictions. - Do not assume every URL can be imported successfully.
+
+6.9 AI-to-Photo-Card Workflow
+
+The user should be able to: 1. Enter or import news details. 2. Generate
+headline, summary, key points, and caption. 3. Review and edit the
+generated content. 4. Upload or select the news photograph. 5. Select a
+Brand Kit. 6. Choose a photo-card template. 7. Map generated content
+into the template’s text fields. 8. Adjust image position and design
+elements. 9. Preview the final card. 10. Save and export the design.
+
+A single news story should be reusable across multiple templates and
+multiple output dimensions.
+
+6.10 Export and Download
+
+Requirements: - Export to PNG and JPG in the MVP. - Support standard
+social-media dimensions. - Support custom dimensions where feasible. -
+Provide high-resolution export. - Show export progress and error
+messages. - Keep an export history. - Respect subscription limits and
+premium feature permissions. - Ensure the final exported image does not
+contain unintended editor controls.
+
+Initial format presets: - Square social post: 1200 x 1200. - Landscape
+social post: 1200 x 630. - Portrait social post: 1080 x 1350. - Story
+format: 1080 x 1920. - Custom dimensions: user-defined within system
+limits.
+
+These are configurable presets and should not be treated as permanent
+platform requirements.
+
+6.11 Project and Workspace Management
+
+Requirements: - Create, rename, duplicate, archive, and delete
+projects. - Save project content and editable element data. - Show
+project thumbnails and last edited time. - Search and filter projects. -
+Reopen projects for further editing. - Support draft and completed
+statuses. - Confirm before permanent deletion. - Provide clear ownership
+and sharing rules.
+
+6.12 Social Media Content Studio
+
+Future or Phase Two capabilities: - Generate platform-specific caption
+suggestions. - Prepare hashtags. - Preview content for selected
+platforms. - Resize an existing design for another platform. - Keep the
+original design unchanged when creating a resized version. - Support
+copy-to-clipboard for captions and hashtags.
+
+Direct publishing to social platforms is not part of the MVP and will
+require separate API access, permissions, and platform compliance.
+
+======================================================================
+7. USER ROLES AND PERMISSIONS
+======================================================================
+
+7.1 Guest - View public landing pages and pricing. - Register or log
+in. - Cannot access private workspace features.
+
+7.2 Free User - Use limited templates and exports. - Create and manage
+personal projects within plan limits. - Use AI features only if enabled
+by the free plan.
+
+7.3 Paid User - Access plan-specific templates and features. - Receive
+higher usage limits. - Use additional Brand Kits and export capabilities
+according to plan.
+
+7.4 Journalist - Create news projects. - Upload images. - Generate and
+edit content. - Create and export photo cards.
+
+7.5 Designer - Edit design projects. - Manage permitted design assets. -
+Use approved templates.
+
+7.6 Editor - Review and approve content within an organization. -
+Comment on or return work for changes. - Access projects according to
+assigned permissions.
+
+7.7 Organization Admin - Manage organization profile and Brand Kits. -
+Invite and remove team members. - Assign roles. - Manage shared
+templates and projects. - View organization usage.
+
+7.8 Super Admin - Manage the entire platform. - Manage users,
+organizations, templates, plans, and settings. - Configure AI providers
+and usage limits. - View platform analytics and audit logs.
+
+Role permissions must be enforced on the server, not only hidden in the
+UI.
+
+======================================================================
+8. ORGANIZATION AND TEAM WORKSPACE
+======================================================================
+
+This module may be introduced after the MVP.
+
+Requirements: - Create an organization or media-house workspace. -
+Invite members by email. - Assign Journalist, Designer, Editor, and
+Admin roles. - Share selected Brand Kits and templates. - Assign news
+projects to team members. - Support review and approval statuses. -
+Maintain an activity history. - Allow users to belong to more than one
+organization. - Keep organization data isolated from other
+organizations.
+
+Suggested workflow: Reporter creates a news draft. Designer prepares the
+photo card. Editor reviews the content and design. Editor approves or
+requests changes. Authorized user exports the final asset.
+
+======================================================================
+9. ADMIN PANEL REQUIREMENTS
+======================================================================
+
+The platform administration panel should include:
+
+Dashboard: - Total users. - Active users. - Organizations. - Projects
+created. - Exports completed. - AI usage. - Subscription overview. -
+System alerts.
+
+User Management: - Search and view users. - Activate or suspend
+accounts. - View plan and usage. - Review account activity where
+authorized. - Manage support requests.
+
+Template Management: - Create and upload templates. - Edit template
+metadata. - Assign categories. - Set free or premium access. - Publish,
+unpublish, and archive templates. - Manage template versions.
+
+Organization Management: - View organizations. - Manage organization
+status. - Review member counts and plan information. - Manage
+organization-level limits.
+
+Subscription Management: - Create and update plans. - Configure feature
+limits. - View payment and subscription status. - Handle cancellations
+and renewals.
+
+AI Management: - Configure supported AI providers securely. - Set model
+and feature configuration. - Set usage limits. - Monitor request status
+and cost. - View errors and usage trends. - Never expose secret API keys
+to frontend code.
+
+System Settings: - Site name and branding. - Email configuration. -
+Storage configuration. - Allowed file types and upload limits. - Export
+settings. - Maintenance mode. - Terms, privacy, and support details.
+
+Audit and Security: - Admin activity logs. - Important account and
+permission changes. - Suspicious activity alerts. - Secure access to
+operational logs.
+
+======================================================================
+10. SUBSCRIPTION AND BUSINESS MODEL
+======================================================================
+
+Suggested initial pricing for market testing:
+
+FREE - Basic photo-card templates. - Limited projects and exports. -
+Basic editor. - Limited or no AI credits.
+
+STARTER — Suggested ৳199/month - More templates. - Increased export
+limits. - Basic Brand Kit. - Standard project storage.
+
+PRO — Suggested ৳499/month - Premium templates. - AI writing credits. -
+Multiple Brand Kits. - High-resolution export. - Expanded project
+limits.
+
+TEAM — Suggested ৳1,499/month - Multiple team members. - Shared Brand
+Kits. - Team workspace. - Review workflow, when available. - Shared
+usage allowance.
+
+ENTERPRISE — Custom pricing - Media-house workspace. - Custom user
+limits. - Organization-level administration. - Custom onboarding and
+support. - Potential custom integrations.
+
+Pricing, usage limits, and feature availability must be configurable
+through the admin panel and validated through customer research.
+
+======================================================================
+11. NON-FUNCTIONAL REQUIREMENTS
+======================================================================
+
+11.1 Performance - Main application pages should load efficiently. - Use
+optimized image previews and thumbnails. - Avoid loading the
+full-resolution image unnecessarily. - Use background jobs for
+long-running operations. - Show progress for uploads, AI requests, and
+exports. - Use pagination or incremental loading for large galleries.
+
+11.2 Reliability - Autosave project changes. - Handle failed network
+requests gracefully. - Retry safe background operations where
+appropriate. - Maintain backups for critical database data. - Monitor
+application errors and service health.
+
+11.3 Security - Enforce authentication and server-side authorization. -
+Validate all user input. - Validate uploaded file types and sizes. -
+Store secrets in environment variables or a secure secret manager. - Use
+HTTPS in production. - Apply rate limits to sensitive endpoints. -
+Protect against common web vulnerabilities. - Use secure password
+hashing. - Maintain audit logs for privileged actions. - Apply access
+control to private media and exports.
+
+11.4 Privacy - Explain what user data and uploaded files are stored. -
+Provide a privacy policy and retention rules. - Do not use private user
+content for unrelated purposes without consent. - Define data deletion
+and account closure procedures. - Restrict access to user content to
+authorized personnel and processes.
+
+11.5 Accessibility and Usability - Provide readable typography and
+sufficient contrast. - Support keyboard-accessible controls where
+feasible. - Use clear labels and validation messages. - Provide helpful
+empty states and onboarding. - Keep common workflows simple for
+non-technical users.
+
+11.6 Localization - Bangla should be the primary language for the
+initial market. - English should be supported as a secondary interface
+language. - Use Unicode-compatible text handling. - Ensure Bengali
+shaping, ligatures, punctuation, and line wrapping render correctly in
+both the editor and exported image.
+
+======================================================================
+12. DESIGN AND USER EXPERIENCE GUIDELINES
+======================================================================
+
+Design direction: - Modern, clean, professional SaaS interface. -
+Minimal visual clutter. - Clear navigation and consistent spacing. -
+Desktop-first editor with responsive layouts. - Mobile-friendly project
+browsing and basic editing. - Strong visual distinction between editing
+tools and the canvas. - Clear preview before export.
+
+Suggested navigation: - Dashboard - Create Photo Card - AI News Writer -
+Templates - Brand Kit - My Projects - Media Library - Downloads - Team
+Workspace (when enabled) - Subscription - Settings
+
+Editor layout suggestion: - Left panel: tools, layers, media, and
+templates. - Center: design canvas and preview. - Right panel: selected
+element properties. - Top toolbar: project name, undo, redo, save
+status, preview, export.
+
+The editor must remain usable at common laptop and desktop screen sizes.
+For small screens, panels may collapse into drawers or tabs.
+
+======================================================================
+13. RECOMMENDED TECHNOLOGY ARCHITECTURE
+======================================================================
+
+The final stack should be selected based on team capability,
+maintainability, and expected scale. The following is a recommended
+implementation:
+
+Frontend: - Next.js. - React. - TypeScript. - Tailwind CSS. - Shadcn UI
+or an equivalent accessible component system.
+
+Backend: - Laravel API as the primary backend. - Alternatively, Django
+may be used if selected by the engineering team. - Avoid maintaining two
+independent backend frameworks in the MVP unless there is a clear
+architectural need.
+
+Database: - PostgreSQL.
+
+Authentication: - Laravel Sanctum or another secure session/token
+solution appropriate to the chosen architecture.
+
+Design Editor: - Fabric.js or Konva.js. - Store editable project
+elements as structured JSON. - Keep image assets separate from project
+element data.
+
+Image Processing: - Sharp or an equivalent server-side image processing
+library. - Use a secure rendering/export pipeline.
+
+Storage: - Cloudflare R2, AWS S3, or compatible object storage. - Use
+private buckets and signed URLs where appropriate.
+
+Background Jobs: - Redis and a queue system for AI processing, image
+processing, and exports.
+
+AI: - OpenAI API or another approved provider. - Use a server-side AI
+service layer. - Keep API credentials out of browser code. - Track usage
+and provider errors.
+
+Deployment: - VPS or cloud hosting. - Reverse proxy and HTTPS. -
+Automated backups. - Application and infrastructure monitoring. -
+Separate development, staging, and production environments.
+
+======================================================================
+14. HIGH-LEVEL SYSTEM ARCHITECTURE
+======================================================================
+
+Browser / User Interface | v Next.js Frontend | v Backend API (Laravel)
+| +—- Authentication and Authorization | +—- PostgreSQL Database | +—-
+Object Storage (Images and Exports) | +—- Template and Project Services
+| +—- AI Content Service | +—- Image Processing and Export Service | +—-
+Queue / Redis | +—- Payment Provider (future phase)
+
+All protected operations must be validated by the backend. The frontend
+must never be trusted as the only permission boundary.
+
+======================================================================
+15. HIGH-LEVEL DATABASE ENTITIES
+======================================================================
+
+Suggested entities and responsibilities:
+
+users - User identity and account information.
+
+organizations - Newspaper, media house, or team workspace.
+
+organization_members - Membership, organization role, and status.
+
+roles - Role definitions and permission mapping.
+
+brand_kits - Newspaper name, logo, colors, fonts, and branding
+preferences.
+
+media_assets - Uploaded images, logos, thumbnails, and storage metadata.
+
+template_categories - Template category definitions.
+
+templates - Template metadata, dimensions, access level, and version.
+
+template_elements - Editable template element definitions.
+
+projects - Project owner, organization, title, status, and timestamps.
+
+project_elements - Editable text, image, shape, and layer information.
+
+news_articles - Original news details and source information.
+
+generated_contents - AI-generated headlines, summaries, key points, and
+captions.
+
+exports - Export format, dimensions, status, and storage reference.
+
+subscriptions - User or organization subscription details.
+
+plans - Plan definitions and feature limits.
+
+usage_logs - AI, storage, and export usage records.
+
+notifications - User notifications.
+
+audit_logs - Important security and administration events.
+
+support_tickets - User support requests.
+
+The actual schema should be normalized where appropriate and include
+timestamps, indexes, ownership relationships, and deletion policies.
+
+======================================================================
+16. IMPORTANT EDITOR DATA MODEL
+======================================================================
+
+A photo-card project should store editable design data, not only a final
+flattened image.
+
+A project should include: - Project ID. - Owner ID. - Optional
+organization ID. - Template ID and version. - Canvas width and height. -
+Background configuration. - Ordered list of design elements. - Current
+Brand Kit reference, if applicable. - Project status. - Created and
+updated timestamps.
+
+Each design element may include: - Element ID. - Element type: text,
+image, shape, logo, or supported object. - Position: x and y. -
+Dimensions: width and height. - Rotation. - Layer order. - Visibility
+and lock status. - Style properties. - Content or media reference.
+
+The data model must be versioned so future editor changes can continue
+to open older projects safely.
+
+======================================================================
+17. KEY USER JOURNEYS
+======================================================================
+
+17.1 Create a Photo Card Manually 1. User logs in. 2. User opens Photo
+Card Maker. 3. User uploads a news photograph. 4. User selects a Brand
+Kit or uploads a logo. 5. User chooses a template. 6. User edits
+headline and caption. 7. User adjusts image and design elements. 8. User
+previews the card. 9. User saves the project. 10. User exports PNG or
+JPG.
+
+17.2 Generate a Photo Card from News Details 1. User opens AI News
+Writer. 2. User pastes news details. 3. User selects language and output
+preferences. 4. AI generates suggested content. 5. User reviews and
+edits all fields. 6. User selects or uploads a photograph. 7. User
+selects a template and Brand Kit. 8. System maps content to the
+template. 9. User adjusts the design. 10. User saves and exports the
+final card.
+
+17.3 Reuse a Previous Design 1. User opens My Projects. 2. User searches
+for a saved project. 3. User opens or duplicates it. 4. User replaces
+the photograph and news text. 5. User saves the updated project as a new
+version or copy. 6. User exports the new card.
+
+17.4 Organization Review Workflow 1. Reporter creates a project. 2.
+Reporter submits it for review. 3. Editor receives a notification. 4.
+Editor approves or requests changes. 5. Reporter or designer makes
+revisions. 6. Editor approves the final version. 7. Authorized team
+member exports the asset.
+
+======================================================================
+18. ACCEPTANCE CRITERIA FOR MVP
+======================================================================
+
+The MVP is ready for beta testing when:
+
+Authentication: - Users can register, log in, and recover accounts. -
+Protected routes and APIs enforce permissions.
+
+Dashboard: - Users can create and reopen projects. - Recent projects are
+displayed correctly.
+
+Media: - Users can upload and preview supported image formats. - Invalid
+files are rejected safely.
+
+Brand Kit: - Users can save and reuse a newspaper logo and basic brand
+settings.
+
+Templates: - Users can browse, preview, and apply available templates. -
+Templates create editable designs.
+
+Editor: - Users can add and edit text, images, logos, and basic
+shapes. - Users can move, resize, and reorder supported elements. -
+Undo, redo, save, and autosave work as specified.
+
+Export: - Users can export PNG and JPG. - Output dimensions match the
+selected preset. - Exported images render Bengali text correctly.
+
+Projects: - Users can save, reopen, duplicate, and delete their own
+projects. - Project data remains editable after reopening.
+
+Administration: - Authorized admins can manage users and templates. -
+Unauthorized users cannot access admin operations.
+
+Quality: - Core workflows work on supported modern browsers. - Errors
+are understandable and recoverable. - No critical security or data-loss
+issue remains open.
+
+======================================================================
+19. TESTING REQUIREMENTS
+======================================================================
+
+Functional Testing: - Registration and login. - File upload and
+validation. - Brand Kit creation and selection. - Template browsing and
+application. - Canvas editing operations. - Undo and redo. - Autosave
+and project recovery. - Export dimensions and output quality. - AI
+output validation and error handling. - Role and permission enforcement.
+
+Visual Testing: - Bengali and English typography. - Long headlines and
+captions. - Different image aspect ratios. - Transparent and
+non-transparent logos. - Small and large canvas sizes. - Mobile and
+desktop layouts.
+
+Security Testing: - Unauthorized API access. - Cross-user project and
+media access. - File upload validation. - Rate limiting. - Session and
+password security. - Secret exposure checks.
+
+Performance Testing: - Large image upload. - Template gallery loading. -
+Canvas interaction. - High-resolution export. - Concurrent AI
+requests. - Queue processing.
+
+======================================================================
+20. RISKS AND MITIGATION
+======================================================================
+
+Risk: Bengali text renders incorrectly. Mitigation: Test font shaping
+and export rendering early; use compatible fonts and a consistent
+rendering pipeline.
+
+Risk: AI generates inaccurate news details. Mitigation: Ground outputs
+in supplied source text, identify missing facts, show the original
+source, and require human review.
+
+Risk: Large images slow down the editor. Mitigation: Use optimized
+previews, lazy loading, and server-side export.
+
+Risk: Template designs become difficult to maintain. Mitigation: Use
+structured, versioned template definitions and reusable design
+components.
+
+Risk: Unauthorized access to private news and media. Mitigation: Enforce
+server-side ownership checks, private storage, and signed access URLs.
+
+Risk: AI and storage costs increase. Mitigation: Set usage limits,
+monitor costs, optimize images, and introduce configurable subscription
+plans.
+
+Risk: External article extraction fails. Mitigation: Provide a reliable
+paste-text alternative and explain extraction limitations.
+
+Risk: Users publish unverified AI content. Mitigation: Add review
+reminders and clear AI-generated content indicators.
+
+======================================================================
+21. DEVELOPMENT PRIORITIES
+======================================================================
+
+Priority 0 — Must Have for MVP - Authentication. - Dashboard. - Upload
+and media handling. - Basic Brand Kit. - Template library. - Editable
+photo-card editor. - Save and reopen projects. - PNG/JPG export. - Admin
+template management.
+
+Priority 1 — High Value - AI headline and caption generation. - AI
+summary and key-point extraction. - News-to-photo-card workflow. -
+Bengali typography improvements. - Multiple social-media dimensions. -
+Project duplication and history.
+
+Priority 2 — Growth Features - Multiple Brand Kits. - Subscription and
+payments. - Organization workspaces. - Team collaboration. - Editor
+approval workflow. - Advanced template builder.
+
+Priority 3 — Expansion - Mobile applications. - API integrations. -
+Enterprise tools. - Advanced image enhancement. - Publishing
+integrations.
+
+======================================================================
+22. OUT OF SCOPE FOR THE INITIAL MVP
+======================================================================
+
+The following should not delay the first release: - Fully automated news
+publishing. - Automatic fact-checking guarantees. - Full video
+editing. - Live newsroom management. - Complex enterprise approval
+workflows. - Native mobile applications. - Unrestricted scraping of
+third-party news websites. - Automatic social-media posting without
+approved integrations.
+
+======================================================================
+23. PRODUCT PRINCIPLES
+======================================================================
+
+1.  Journalist First: Every feature should make a journalist’s work
+    easier.
+
+2.  Simple by Default: Common tasks should require as few steps as
+    possible.
+
+3.  Editable by Design: Templates and generated content must remain
+    editable.
+
+4.  Bengali Ready: Bengali text rendering is a core requirement, not an
+    optional extra.
+
+5.  Human Review: AI assists journalists; it does not replace editorial
+    responsibility.
+
+6.  Secure by Default: Private news, media, and projects must be
+    protected.
+
+7.  Scalable Architecture: Build a dependable MVP that can grow into a
+    newsroom platform.
+
+======================================================================
+24. FINAL PRODUCT DEFINITION
+======================================================================
+
+SoftTaqwa-NewsKit is an AI-powered news-content and photo-card creation
+platform built to help journalists, reporters, editors, designers, and
+media organizations produce professional news graphics and social-media
+content from one workspace.
+
+The platform combines: - AI-assisted news writing. - Headline and
+caption generation. - News summaries and key-point extraction. -
+Professional news photo-card templates. - A flexible layer-based design
+editor. - Newspaper logo and Brand Kit management. - High-resolution
+image export. - Project and media management. - Team collaboration and
+editorial workflows. - Subscription and administration tools.
+
+The first release should focus on a reliable photo-card creation
+workflow, editable templates, Bengali typography, saved branding, and
+high-quality exports. AI content generation and organization features
+should then be introduced in carefully tested phases.
+
+PRODUCT PRINCIPLE: A journalist should be able to go from raw news
+details to a polished, editable, publication-ready news photo card in
+one simple workflow.
+
+======================================================================
+END OF DOCUMENT
+======================================================================
